@@ -14,7 +14,7 @@ sns.set_palette("husl")
 
 # Create output directory
 import os
-os.makedirs('static/visualizations', exist_ok=True)
+os.makedirs('public/static/visualizations', exist_ok=True)
 
 # Load the dataset
 df = pd.read_csv('Automobile price data _Raw_.csv')
@@ -46,7 +46,7 @@ plt.title('Top 15 Features Influencing Car Price', fontsize=16, fontweight='bold
 plt.gca().invert_yaxis()
 plt.grid(axis='x', alpha=0.3, linestyle='--')
 plt.tight_layout()
-plt.savefig('static/visualizations/feature_importance.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
+plt.savefig('public/static/visualizations/feature_importance.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
 plt.close()
 
 # 2. Correlation Heatmap
@@ -63,7 +63,7 @@ sns.heatmap(corr_df, mask=mask, annot=True, fmt='.2f', cmap='RdYlGn',
 plt.title('Feature Correlation Matrix\nHow Different Car Attributes Relate to Each Other', 
           fontsize=16, fontweight='bold', pad=20)
 plt.tight_layout()
-plt.savefig('static/visualizations/correlation_heatmap.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
+plt.savefig('public/static/visualizations/correlation_heatmap.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
 plt.close()
 
 # 3. Price Distribution
@@ -91,7 +91,7 @@ ax2.set_title('Price Range & Outliers', fontsize=14, fontweight='bold')
 ax2.grid(alpha=0.3, linestyle='--')
 
 plt.tight_layout()
-plt.savefig('static/visualizations/price_distribution.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
+plt.savefig('public/static/visualizations/price_distribution.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
 plt.close()
 
 # 4. Key Features vs Price
@@ -117,7 +117,7 @@ for idx, (feature, color) in enumerate(zip(key_features, colors_scatter)):
     ax.legend()
 
 plt.tight_layout()
-plt.savefig('static/visualizations/features_vs_price.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
+plt.savefig('public/static/visualizations/features_vs_price.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
 plt.close()
 
 # 5. Categorical Features Analysis
@@ -165,7 +165,7 @@ axes[1, 1].set_title('Top 10 Most Expensive Car Brands', fontsize=14, fontweight
 axes[1, 1].grid(axis='x', alpha=0.3, linestyle='--')
 
 plt.tight_layout()
-plt.savefig('static/visualizations/categorical_analysis.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
+plt.savefig('public/static/visualizations/categorical_analysis.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
 plt.close()
 
 # 6. Model Performance Visualization
@@ -202,7 +202,7 @@ wedges, texts, autotexts = ax2.pie(sizes, labels=labels, autopct='%1.1f%%',
 ax2.set_title('Top 5 Features Contribution', fontsize=14, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig('static/visualizations/model_performance.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
+plt.savefig('public/static/visualizations/model_performance.png', dpi=150, bbox_inches='tight', facecolor='#0a0a0a')
 plt.close()
 
 # Helper functions
@@ -252,11 +252,11 @@ insights = {
     }
 }
 
-with open('static/visualizations/insights.json', 'w') as f:
+with open('public/static/visualizations/insights.json', 'w') as f:
     json.dump(insights, f, indent=2)
 
 print("\n✅ All visualizations generated successfully!")
-print("📊 Files created in static/visualizations/:")
+print("📊 Files created in public/static/visualizations/:")
 print("   - feature_importance.png")
 print("   - correlation_heatmap.png")
 print("   - price_distribution.png")

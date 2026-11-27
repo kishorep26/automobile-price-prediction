@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import os
 
-app = Flask(__name__)
+# Static assets live in public/static so Vercel serves them from its CDN at /static/...
+app = Flask(__name__, static_folder='public/static', static_url_path='/static')
 CORS(app)
 
 # Load the model and encoders
